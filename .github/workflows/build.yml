@@ -32,6 +32,7 @@ env:
 jobs:
   build-and-release:
     runs-on: ubuntu-24.04
+    timeout-minutes: 120  # Job级别的时间限制
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
