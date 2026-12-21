@@ -1,0 +1,18 @@
+name: Sync GHCR to Aliyun ACR
+
+on:
+  workflow_run:
+    workflows: ["Build Xfce OS Based On openSUSE"] # 改成原工作流的 name
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync-to-acr:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    uses: EdwardWoodhub/.github/.github/workflows/sync-ghcr-to-acr.yml@main
+    with:
+      oci_image_name: my-suse-xfce-vm
+      source_tag: ${{ needs.build.outputs.release_tag || 'latest' }}
+      target_tag: ${{ needs.build.outputs.release_tag || '' }}
+	secrets: inherit
