@@ -15,9 +15,14 @@ on:
 jobs:
   sync-to-acr:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
-    uses: EdwardWoodhub/.github/.github/workflows/sync-ghcr-to-acr.yml@main
+    permissions:
+      packages: read
+      contents: write
+    uses: EdwardWoodhub/.github/.github/workflows/sync-ghcr-to-acr_v2.yml@main
     with:
       oci_image_name: my-suse-xfce-vm
       source_tag: ${{ inputs.tag || 'latest' }}
       target_tag: ${{ inputs.tag || '' }}
+      timeout_minutes: 90
+      update_latest_release: true # 不需要把层数/体积追加到 Release 就改成 false
     secrets: inherit
